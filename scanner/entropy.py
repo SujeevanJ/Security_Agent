@@ -27,7 +27,7 @@ ENTROPY_THRESHOLDS = {
 MIN_LENGTH = 16
 
 # Maximum length — very long strings are usually base64 files or hashes, not inline secrets
-MAX_LENGTH = 200
+MAX_LENGTH = 1000
 
 # ── Character set classifiers ──────────────────────────────────────────────────
 BASE64_CHARS = set(string.ascii_letters + string.digits + "+/=")
@@ -38,7 +38,7 @@ URL_SAFE_B64 = set(string.ascii_letters + string.digits + "-_=")
 SAFE_PATTERNS = [
     r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",  # UUID
     r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}",                             # ISO datetime
-    r"^https?://",                                                          # URL
+    r"^(https?:)?//",                                                       # URL
     r"^\d+\.\d+\.\d+",                                                     # Version string
     r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$",                 # Email
     r"^#[0-9a-fA-F]{6}$",                                                  # Hex color
@@ -92,10 +92,11 @@ def is_safe_value(value: str) -> bool:
     if len(set(value)) < 4:
         return True
 
-    # Looks like a normal English word / sentence
-    word_chars = sum(1 for c in value if c.isalpha())
-    if word_chars / len(value) > 0.85:
-        return True
+    # Looks like a normal English word / sentence (requires spaces to avoid flagging base64)
+    if ' ' in value:
+        word_chars = sum(1 for c in value if c.isalpha() or c.isspace())
+        if word_chars / len(value) > 0.85:
+            return True
 
     return False
 

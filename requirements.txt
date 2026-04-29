@@ -7,3 +7,10 @@ lancedb>=0.10.0
 python-dotenv==1.0.1
 httpx==0.27.0
 rich==13.7.1
+
+# Added after project analysis
+litellm>=1.30.0
+lsprotocol>=2023.0.0b1
+tqdm>=4.66.0
+requests>=2.31.0
+bandit>=1.7.8

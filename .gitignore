@@ -1,4 +1,4 @@
-# Python
+~# Python
 __pycache__/
 *.py[cod]
 *$py.class
@@ -29,7 +29,7 @@ dist/
 *.swo
 
 # Project specific Data/Binaries
-embeddings/
+# (embeddings/ is committed so other machines don't need the 2GB OWASP repo)
 *.sqlite3
 *.db
 *.faiss

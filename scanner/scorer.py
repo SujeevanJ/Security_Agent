@@ -369,7 +369,7 @@ def scan(source_code: str, filename: str = "code.py") -> ScanResult:
     capabilities = get_capabilities(language)
     high_risk    = is_high_risk_file(filename)
 
-    print(f"[Scanner] {filename} → language: {language}")
+    print(f"[Scanner] {filename} -> language: {language}")
     print(f"[Scanner] Running: {capabilities['description']}")
 
     # ── Step 2: Always run regex — works on all languages ─────────────────────
@@ -399,7 +399,7 @@ def scan(source_code: str, filename: str = "code.py") -> ScanResult:
     # ── Step 6: Elevate severity for high-risk files ───────────────────────────
     # .env files, yaml configs etc — bump all findings up one severity level
     if high_risk:
-        print(f"[Scanner] ⚠ High-risk file type — elevating severity")
+        print(f"[Scanner] [!] High-risk file type - elevating severity")
         for m in pattern_matches:
             if m.severity == "high":   m.severity = "critical"
             if m.severity == "medium": m.severity = "high"
@@ -449,7 +449,7 @@ def scan(source_code: str, filename: str = "code.py") -> ScanResult:
     )
 # ── Pretty printer ─────────────────────────────────────────────────────────────
 def print_scan_result(result: ScanResult):
-    ICONS = {"block": "❌", "warn": "⚠️ ", "safe": "✅"}
+    ICONS = {"block": "[BLOCK]", "warn": "[WARN] ", "safe": "[SAFE]"}
     SEV   = {"critical": "CRIT", "high": "HIGH", "medium": "MED ", "low": "LOW "}
 
     print(f"\n{'='*60}")
@@ -473,7 +473,7 @@ def print_scan_result(result: ScanResult):
         print(f"       Value    : {issue.value_preview}")
         print(f"       Detected by: {', '.join(issue.sources)}")
         for reason in issue.reasons:
-            print(f"       • {reason}")
+            print(f"       - {reason}")
         print(f"       Fix: {issue.suggestion}")
         print(f"       Context: {issue.context}")
         print()
