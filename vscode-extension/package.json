@@ -1,0 +1,64 @@
+{
+  "name": "security-agent",
+  "displayName": "Security Agent",
+  "description": "Local AI security scanner — detects secrets and vulnerabilities",
+  "version": "0.1.0",
+  "publisher": "security-agent",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": ["Linters"],
+
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+
+  "main": "./extension.js",
+
+  "contributes": {
+
+    "commands": [
+      {
+        "command": "securityAgent.showOutput",
+        "title": "Security Agent: Show Output Panel",
+        "category": "Security Agent"
+      },
+      {
+        "command": "security.expert_review",
+        "title": "Security Agent: Expert File Review (RAG)",
+        "category": "Security Agent"
+      },
+      {
+        "command": "security.expert_fix",
+        "title": "Security Agent: Expert Fix",
+        "category": "Security Agent"
+      },
+      {
+        "command": "security.explain_issue",
+        "title": "Security Agent: Explain Issue",
+        "category": "Security Agent"
+      }
+    ],
+
+    "configuration": {
+      "title": "Security Agent",
+      "properties": {
+        "securityAgent.backendUrl": {
+          "type": "string",
+          "default": "http://localhost:8765",
+          "description": "URL of the local security backend"
+        },
+        "securityAgent.pythonPath": {
+          "type": "string",
+          "default": "python",
+          "description": "Path to Python executable"
+        }
+      }
+    }
+
+  },
+
+  "dependencies": {
+    "vscode-languageclient": "^8.1.0"
+  }
+}
